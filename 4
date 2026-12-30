@@ -1,0 +1,24 @@
+
+#define sensorPin A0   
+#define relayPin 8     
+int sensorValue = 0;
+int threshold = 500;   
+void setup() {
+  pinMode(sensorPin, INPUT);
+  pinMode(relayPin, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Soil Moisture Monitoring System");
+}
+void loop() {
+  sensorValue = analogRead(sensorPin);   
+  Serial.print("Soil Moisture: ");
+  Serial.println(sensorValue);
+  if (sensorValue < threshold) {
+    digitalWrite(relayPin, HIGH);  
+    Serial.println("Soil is Dry - Pump ON");
+  } else {
+    digitalWrite(relayPin, LOW);   
+    Serial.println("Soil is Moist - Pump OFF");
+  }
+  delay(2000); 
+}
